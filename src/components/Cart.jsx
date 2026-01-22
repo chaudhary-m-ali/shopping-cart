@@ -11,10 +11,10 @@ const Cart = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const {
-    items: cartitems,
-    tempitems,
+    items: cartitems = [],
+    tempitems = [],
     totalPrice,
-  } = useSelector((state) => state.cart);
+  } = useSelector((state) => state.cart || {});
   useSelector((state) => console.log(state.cart));
   const handleRemoveItem = (id) => {
     dispatch(removeFromCart(id));
@@ -44,7 +44,7 @@ const Cart = () => {
                 <img src={item.image} alt={item.title} />
                 <div className="cart-item-details">
                   <h3>{item.title}</h3>
-                  <p>Price: ${item.price.toFixed(2)}</p>
+                  <p>Price: ${(item.price || 0).toFixed(2)}</p>
                   <div>
                     <input
                       type="number"
@@ -68,7 +68,7 @@ const Cart = () => {
               </div>
             ))}
             <div className="cart-total">
-              <p>Total:${totalPrice.toFixed(2)}</p>
+              <p>Total:${(totalPrice || 0).toFixed(2)}</p>
             </div>
             <button
               className="back-button"

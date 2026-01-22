@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchproducts } from "../features/shoppingcart/productSlice";
 import { addToCart } from "../features/shoppingcart/cartSlice";
 const ProductList = () => {
-  // const [products, setProducts] = useState([]);
   const { items: products, status } = useSelector((state) => state.products);
   const dispatch = useDispatch();
   useEffect(() => {
